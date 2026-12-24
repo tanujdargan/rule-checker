@@ -11,7 +11,7 @@
     "schema",
     "README.md",
     "RULES.md",
-    ".github/workflows/rule-checker.yml"
+    "examples/rule-checker.yml"
   ],
   "engines": {
     "node": ">=20"

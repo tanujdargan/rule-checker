@@ -14,11 +14,11 @@ npm install
 npm run build
 node dist/cli.js --help
 
-# From a Git URL after the repository is published
-npm install -g git+https://origin.cursor.com/git/tanuj-dargan/rule-checker.git
+# From the GitHub repository
+npm install -g git+https://github.com/tanujdargan/rule-checker.git
 
 # Or run without a global install
-npx --yes git+https://origin.cursor.com/git/tanuj-dargan/rule-checker.git repo --staged
+npx --yes git+https://github.com/tanujdargan/rule-checker.git repo --staged
 ```
 
 The package has no runtime dependencies.
@@ -133,10 +133,10 @@ The installer uses `core.hooksPath` when set, otherwise `.husky`, `.githooks`, o
 
 ## GitHub Actions
 
-Copy [.github/workflows/rule-checker.yml](.github/workflows/rule-checker.yml) into a project. Until this package is published to npm, change the install step to the Git URL or a checked-out path:
+This repository's own CI builds the local package and runs `node dist/cli.js`. Other projects should copy [examples/rule-checker.yml](examples/rule-checker.yml) to `.github/workflows/rule-checker.yml`. That workflow installs from GitHub:
 
 ```yaml
-- run: npm install --no-save git+https://origin.cursor.com/git/tanuj-dargan/rule-checker.git
+- run: npm install --no-save git+https://github.com/tanujdargan/rule-checker.git
 ```
 
 ## T3 Code settle script

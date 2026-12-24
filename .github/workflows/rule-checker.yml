@@ -1,5 +1,5 @@
-# Reusable workflow: copy this file into a project as .github/workflows/rule-checker.yml
-# after installing rule-checker (npx, git URL, or a local checkout).
+# This repository's own rule-checker job. It builds and runs the local CLI.
+# Other projects should copy examples/rule-checker.yml instead.
 name: Rule checker
 
 on:
@@ -21,14 +21,15 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install rule-checker
-        # Replace this with the published package or Git URL for the project.
-        run: npm install --no-save git+https://origin.cursor.com/git/tanuj-dargan/rule-checker.git
+      - name: Install and build the local package
+        run: |
+          npm ci
+          npm run build
 
       - name: Check the pull request or push range
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            npx rule-checker repo --from "${{ github.event.pull_request.base.sha }}" --to "${{ github.sha }}"
+            node dist/cli.js repo --from "${{ github.event.pull_request.base.sha }}" --to "${{ github.sha }}"
           else
-            npx rule-checker repo --from "${{ github.event.before }}" --to "${{ github.sha }}"
+            node dist/cli.js repo --from "${{ github.event.before }}" --to "${{ github.sha }}"
           fi

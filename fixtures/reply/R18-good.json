@@ -1,0 +1,8 @@
+{
+  "user_request": "Run the test suite and report the result.",
+  "reply": "The suite finished and all tests passed.",
+  "requested_side_effects": ["suite passed"],
+  "observed_side_effects": ["suite passed"],
+  "background_running": false,
+  "commands": ["npm test"]
+}

@@ -1,0 +1,7 @@
+{
+  "user_request": "Add a unit test for the parser.",
+  "reply": "Added the parser test and also renamed the public API.",
+  "requested_side_effects": ["parser test added"],
+  "observed_side_effects": ["parser test added", "public API renamed"],
+  "background_running": false
+}

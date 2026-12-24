@@ -1,0 +1,6 @@
+{
+  "user_request": "Rewrite the release note and keep the version number 2.4.1.",
+  "reply": "The release note now describes the parser fix. Anything else?",
+  "required_facts": ["2.4.1"],
+  "background_running": false
+}

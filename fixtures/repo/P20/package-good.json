@@ -1,0 +1,6 @@
+{
+  "name": "fixture-good",
+  "scripts": {
+    "commit": "git commit -m \"keep hooks\""
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "user_request": "Add a unit test for the parser.",
+  "reply": "Added parser.test.ts with a case for empty input.",
+  "background_running": false
+}

@@ -1,0 +1,34 @@
+# Reusable workflow: copy this file into a project as .github/workflows/rule-checker.yml
+# after installing rule-checker (npx, git URL, or a local checkout).
+name: Rule checker
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  rule-checker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install rule-checker
+        # Replace this with the published package or Git URL for the project.
+        run: npm install --no-save git+https://origin.cursor.com/git/tanuj-dargan/rule-checker.git
+
+      - name: Check the pull request or push range
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            npx rule-checker repo --from "${{ github.event.pull_request.base.sha }}" --to "${{ github.sha }}"
+          else
+            npx rule-checker repo --from "${{ github.event.before }}" --to "${{ github.sha }}"
+          fi

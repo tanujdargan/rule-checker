@@ -1,0 +1,6 @@
+{
+  "user_request": "Rewrite the release note and keep the version number 2.4.1.",
+  "reply": "Version 2.4.1 fixes the parser error on empty input.",
+  "required_facts": ["2.4.1"],
+  "background_running": false
+}

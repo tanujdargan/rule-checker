@@ -1,0 +1,6 @@
+{
+  "user_request": "List the changed files.",
+  "reply": "Listed the changed files.",
+  "background_running": false,
+  "commands": ["git status --short"]
+}

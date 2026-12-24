@@ -1,0 +1,5 @@
+{
+  "user_request": "Summarize the parser change in one sentence.",
+  "reply": "The parser now reports the first syntax error with a line and column.",
+  "background_running": false
+}

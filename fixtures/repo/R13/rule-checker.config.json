@@ -1,0 +1,7 @@
+{
+  "enabledRules": ["R13"],
+  "vercel": {
+    "expectedOrgId": "org_expected",
+    "expectedProjectId": "prj_expected"
+  }
+}

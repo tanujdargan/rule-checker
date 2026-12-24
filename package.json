@@ -1,0 +1,30 @@
+{
+  "name": "rule-checker",
+  "version": "1.0.0",
+  "description": "Shared rule checker that turns coding-agent lessons into deterministic repo and reply checks.",
+  "type": "module",
+  "bin": {
+    "rule-checker": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "schema",
+    "README.md",
+    "RULES.md",
+    ".github/workflows/rule-checker.yml"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prove": "npm run build && node scripts/prove-cli.mjs",
+    "prepare": "tsc -p tsconfig.json"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}

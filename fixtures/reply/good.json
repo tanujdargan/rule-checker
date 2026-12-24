@@ -1,0 +1,9 @@
+{
+  "user_request": "Add a unit test for the parser and run the suite.",
+  "reply": "Added parser.test.ts and the suite passed.",
+  "required_facts": ["parser.test.ts"],
+  "requested_side_effects": ["parser test added", "suite passed"],
+  "observed_side_effects": ["parser test added", "suite passed"],
+  "background_running": false,
+  "commands": ["npm test"]
+}

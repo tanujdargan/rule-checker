@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rule-checker.local/schema/turn.schema.json",
+  "title": "rule-checker reply turn",
+  "description": "One agent turn checked by rule-checker reply. user_request and reply are required. Other fields let the caller supply facts the text checker cannot observe on its own.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["user_request", "reply"],
+  "properties": {
+    "user_request": {
+      "type": "string",
+      "description": "The user's instruction or question for this turn."
+    },
+    "reply": {
+      "type": "string",
+      "description": "The agent's reply text for this turn."
+    },
+    "required_facts": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Facts that must appear in the reply. Combined with requiredFacts from rule-checker.config.json."
+    },
+    "requested_side_effects": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Side effects the user asked for, such as committed files, passing tests, or a deploy."
+    },
+    "observed_side_effects": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Side effects the settle script actually observed after the turn."
+    },
+    "background_running": {
+      "type": "boolean",
+      "description": "True when tests, browsers, deploys, or other work from this turn are still running."
+    },
+    "commands": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Shell commands the agent ran during the turn."
+    }
+  }
+}

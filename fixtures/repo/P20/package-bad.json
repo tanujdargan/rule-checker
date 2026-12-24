@@ -1,0 +1,6 @@
+{
+  "name": "fixture-bad",
+  "scripts": {
+    "commit": "git commit --no-verify -m \"skip hooks\""
+  }
+}
